@@ -3,65 +3,276 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>TWILBYTE — Apps & Support</title>
+  <title>TWILBYTE Games — Indie Puzzle Studio</title>
+  <meta name="description" content="Official website for TWILBYTE Games. Home of Flip World and upcoming Android & PC releases." />
   <link rel="icon" type="image/jpeg" href="/WhatsApp%20Image%202026-12-20%20at%2012.23.12%20PM.jpeg" />
   <style>
     :root {
-      color-scheme: light;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --bg: #0b1020;
+      --surface: #121932;
+      --surface-2: #182242;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.18);
+      --coral: #ff7b6b;
+      --teal: #2dd4bf;
+      --accent: #6366f1;
     }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      padding: 48px 20px;
-      background: #f8fafc;
-      color: #0f172a;
-      display: flex;
-      justify-content: center;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #172144 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
     }
-    main {
-      width: 100%;
-      max-width: 640px;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 32px;
-      box-sizing: border-box;
+    a { color: var(--teal); }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 16, 32, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 16px;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: 0.02em;
     }
     .brand img {
-      width: 64px;
-      height: 64px;
-      object-fit: cover;
+      width: 42px;
+      height: 42px;
       border-radius: 10px;
-      border: 1px solid #e2e8f0;
+      object-fit: cover;
+      border: 1px solid var(--border);
     }
-    h1 {
-      margin: 0;
-      font-size: 1.75rem;
+    nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.95rem; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+    nav a:hover { color: var(--text); }
+
+    .hero { padding: 64px 0 44px; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 32px; align-items: center; }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      color: var(--teal);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
     }
-    p {
-      line-height: 1.6;
-      margin: 12px 0;
+    h1 { margin: 0 0 14px; font-size: clamp(2.1rem, 4vw, 3.2rem); line-height: 1.12; }
+    .lead { color: var(--muted); font-size: 1.08rem; margin: 0 0 24px; max-width: 56ch; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
     }
-    a {
-      color: #2563eb;
+    .btn.primary { background: var(--coral); color: #0b1020; }
+    .btn.ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
+
+    .logo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+    }
+    .logo-card img { width: 100%; max-width: 280px; border-radius: 14px; display: block; margin: 0 auto; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin: 12px 0 56px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .stat strong { display: block; font-size: 1.6rem; color: var(--coral); }
+    .stat span { color: var(--muted); font-size: 0.9rem; }
+
+    section { padding: 28px 0 44px; }
+    h2 { margin: 0 0 10px; font-size: 1.65rem; }
+    .section-sub { color: var(--muted); margin: 0 0 22px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .card.featured { border-color: rgba(255, 123, 107, 0.5); background: linear-gradient(180deg, var(--surface-2), var(--surface)); }
+    .pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.2);
+      color: #c7d2fe;
+      margin-bottom: 10px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.25rem; }
+    .card p { margin: 0 0 14px; color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(9, 13, 26, 0.9);
+      padding: 28px 0;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding-top: 40px; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <div class="brand">
-      <img src="/WhatsApp%20Image%202026-12-20%20at%2012.23.12%20PM.jpeg" alt="TWILBYTE logo" width="64" height="64" />
-      <h1>TWILBYTE</h1>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/">
+        <img src="/WhatsApp%20Image%202026-12-20%20at%2012.23.12%20PM.jpeg" alt="TWILBYTE Games logo" />
+        <span>TWILBYTE Games</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/#games">Games</a>
+        <a href="/flip-world">Flip World Guide</a>
+        <a href="/#studio">Studio</a>
+        <a href="/#support">Support</a>
+        <a href="/privacy">Privacy</a>
+      </nav>
     </div>
-    <p>Android apps developed by Rehan - TWILBYTE.</p>
-    <p>Support: <a href="mailto:support@twilbyte.example">support@twilbyte.example</a></p>
-    <p><a href="/privacy">Privacy Policy</a></p>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <span class="badge">INDIE GAME STUDIO • ANDROID &amp; PC</span>
+        <h1>Perspective puzzles built to last.</h1>
+        <p class="lead">
+          TWILBYTE Games creates thoughtful, replayable puzzle experiences—starting with our flagship title,
+          <strong>Flip World</strong>, and expanding into a full catalog of original games.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="/flip-world">Explore Flip World</a>
+          <a class="btn ghost" href="#support">Player Support</a>
+        </div>
+      </div>
+      <div class="logo-card">
+        <img src="/WhatsApp%20Image%202026-12-20%20at%2012.23.12%20PM.jpeg" alt="TWILBYTE Games emblem" />
+      </div>
+    </section>
+
+    <div class="stats" aria-label="Flip World highlights">
+      <div class="stat"><strong>100</strong><span>Handcrafted levels</span></div>
+      <div class="stat"><strong>10</strong><span>Themed worlds</span></div>
+      <div class="stat"><strong>99</strong><span>Optional stars</span></div>
+      <div class="stat"><strong>2D / 2.5D</strong><span>Depth-flipping mechanics</span></div>
+    </div>
+
+    <section id="games">
+      <h2>Games Catalog</h2>
+      <p class="section-sub">Our debut release and what is next on the TWILBYTE Games slate.</p>
+      <div class="grid-2">
+        <article class="card featured">
+          <span class="pill">FLAGSHIP RELEASE</span>
+          <h3>Flip World</h3>
+          <p>
+            Shift between 2D side view and 2.5D depth view across Twilight Ruins, Overgrown Gardens, Clockwork Foundry,
+            and Eclipse Sanctum. Features checkpoints, optional star routes, and safe retries.
+          </p>
+          <a href="/flip-world">View worlds, controls &amp; guide overview →</a>
+        </article>
+        <article class="card">
+          <span class="pill">IN DEVELOPMENT</span>
+          <h3>TWILBYTE Originals (Next Slate)</h3>
+          <p>
+            Following our Google Play launch, we are prototyping compact mobile mechanics—short-session logic games,
+            cozy arcade loops, and experimental camera puzzles.
+          </p>
+          <a href="#support">Pitch feedback or follow updates →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="studio">
+      <h2>How We Build</h2>
+      <p class="section-sub">Founded by Rehan (Rehan - TWILBYTE) with a focus on readable rules and fair recovery.</p>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Clear Mechanics</h3>
+          <p>Every world introduces focused twists—fragile tiles, patrols, Copycat queues, switches, and portals—before combining them.</p>
+        </article>
+        <article class="card">
+          <h3>Respectful Checkpoints</h3>
+          <p>Optional stars never gate progression, and checkpoints preserve settled room states so retries stay fair.</p>
+        </article>
+        <article class="card">
+          <h3>Store-Ready Compliance</h3>
+          <p>Public privacy documentation, clear support channels, and straightforward data-deletion requests for every release.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="support">
+      <h2>Support &amp; Business Inquiries</h2>
+      <div class="card">
+        <p>
+          Need help with a level, found a bug in a build, or want to discuss publishing/press?
+          Email <a href="mailto:support@twilbyte.example">support@twilbyte.example</a>.
+        </p>
+        <p style="margin-bottom:0;">
+          Policies: <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a> · <a href="/data-deletion">Data Deletion</a>
+        </p>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <div>© 2026 TWILBYTE Games (Rehan - TWILBYTE)</div>
+      <div class="footer-links">
+        <a href="/flip-world">Flip World</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms</a>
+        <a href="/data-deletion">Data Deletion</a>
+        <a href="mailto:support@twilbyte.example">Support</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
