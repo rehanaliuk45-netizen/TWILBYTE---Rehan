@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dev Logs — TWILBYTE Games</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="index.html">
+        <img src="WhatsApp%20Image%202026-12-20%20at%2012.23.12%20PM.jpeg" alt="TWILBYTE Games logo" />
+        <span>TWILBYTE Games</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="docs.html">Flip World Docs</a>
+        <a href="logs.html" class="active">Dev Logs</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="#contact" class="nav-cta">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <p class="eyebrow">Changelog &amp; Engineering Notes</p>
+      <h1>Development Logs</h1>
+      <p class="lead">Track builds, documentation revisions, QA checks, and future TWILBYTE Games releases.</p>
+
+      <div class="filter-bar" role="group" aria-label="Filter logs">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="release">Releases</button>
+        <button class="filter-btn" data-filter="docs">Docs &amp; QA</button>
+        <button class="filter-btn" data-filter="studio">Studio</button>
+      </div>
+
+      <article id="flip-world-qa" class="log-entry release" data-cat="release">
+        <div class="log-meta">
+          <span class="badge badge-doc">RELEASE / QA</span>
+          <strong>2026-12-02</strong>
+          <span>Flip World</span>
+        </div>
+        <h3>v1.0 Guide &amp; Levels 71–100 Variety Revision</h3>
+        <ul>
+          <li>Consolidated all 100 levels and 10 worlds into the 103-page illustrated guide.</li>
+          <li>Retained verified solutions for Levels 1–70 (earlier layout captures may differ from current UI).</li>
+          <li>Recorded Dec 1 verification: 30 main + 30 optional-star keyboard solutions for Levels 71–100, plus fall, patrol, gate-expiry, pause, restart, and checkpoint checks.</li>
+        </ul>
+      </article>
+
+      <article class="log-entry" data-cat="docs">
+        <div class="log-meta">
+          <span class="badge badge-live">DOCS</span>
+          <strong>2026-12-01</strong>
+          <span>Flip World</span>
+        </div>
+        <h3>Checkpointed Finales &amp; Recovery Notes</h3>
+        <ul>
+          <li>Documented safe retry behavior for blocks, Copycat queues, rotating bridges, gates, and controls.</li>
+          <li>Confirmed optional stars save independently from level completion.</li>
+        </ul>
+      </article>
+
+      <article class="log-entry" data-cat="studio">
+        <div class="log-meta">
+          <span class="badge badge-planned">STUDIO</span>
+          <strong>2026-12-27</strong>
+          <span>TWILBYTE Hub</span>
+        </div>
+        <h3>Multi-Game Architecture &amp; Support Channels</h3>
+        <ul>
+          <li>Connected studio branding to existing repository assets and <span class="code-pill">games/flip-world.html</span>.</li>
+          <li>Added direct email (<span class="code-pill">twilbytegamesofficial@gmail.com</span>) and WhatsApp (<span class="code-pill">+44 7880 808058</span>) support links.</li>
+          <li>Prepared structure for Game 02+ documentation and release logs.</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="contact-grid">
+        <a class="contact-card" href="mailto:twilbytegamesofficial@gmail.com">
+          <span class="contact-label">Email Support</span>
+          <span class="contact-value">twilbytegamesofficial@gmail.com</span>
+        </a>
+        <a class="contact-card wa" href="https://wa.me/447880808058" target="_blank" rel="noopener noreferrer">
+          <span class="contact-label">WhatsApp Support</span>
+          <span class="contact-value">+44 7880 808058</span>
+        </a>
+      </div>
+      <div class="footer-nav">
+        <a href="index.html">Home</a>
+        <a href="docs.html">Flip World Docs</a>
+        <a href="logs.html">Dev Logs</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/447880808058" target="_blank" rel="noopener noreferrer">WhatsApp Support</a>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const entries = document.querySelectorAll('.log-entry');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        entries.forEach((entry) => {
+          entry.style.display = (filter === 'all' || entry.dataset.cat === filter) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
